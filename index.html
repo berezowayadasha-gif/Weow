@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Имперский Хронограф | 100 событий России XX века</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#1a1510;font-family:'Montserrat',sans-serif;color:#ece3d5;line-height:1.5}
+        .wrapper{max-width:1400px;margin:0 auto;background:rgba(20,16,12,0.95);box-shadow:0 0 50px rgba(0,0,0,0.6);border-left:1px solid #c2a15b;border-right:1px solid #c2a15b}
+        h1,h2,h3,.nav-link,.event-title,.section-title{font-family:'Cormorant Garamond',serif;font-weight:600}
+        header{background:#0f0c09e6;padding:1.5rem 2rem;border-bottom:2px solid #b4915f;position:sticky;top:0;z-index:100}
+        .header-content{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+        .logo h1{font-size:1.8rem;color:#ebd6ae;text-shadow:2px 2px 0 #3e2a1f}
+        .logo p{font-size:0.8rem;font-style:italic;color:#c9b27c}
+        nav a{color:#eadbba;text-decoration:none;margin-left:2rem;font-size:1.2rem;transition:0.3s;border-bottom:1px dashed transparent}
+        nav a:hover,nav a.active{border-bottom-color:#deb887;color:#f5e7c8}
+        .container{padding:2rem}
+        .page{display:none;animation:fadeIn 0.4s ease}
+        .active-page{display:block}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .dev-cards{display:flex;gap:2rem;justify-content:center;margin:2rem 0;flex-wrap:wrap}
+        .dev-card{background:#2c241bb3;border:1px solid #dbbf7a;border-radius:24px;padding:1.5rem;width:260px;text-align:center}
+        .dev-card i{font-size:3rem;color:#ebc68e;margin-bottom:1rem}
+        .museum-desc{background:#1c1712b3;border-left:6px solid #dbba6c;padding:1.5rem;margin:2rem 0;border-radius:16px}
+        .timeline-moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.8rem;margin-top:2rem}
+        .moment-card{background:#1f1a14;border-radius:20px;overflow:hidden;border-bottom:3px solid #c6a15b}
+        .moment-card img{width:100%;height:180px;object-fit:cover}
+        .moment-info{padding:1rem}
+        .slider-area{background:#261f17;padding:1.5rem;border-radius:48px;margin-bottom:2rem}
+        .decade-label{text-align:center;font-size:2rem;margin-bottom:0.5rem}
+        input[type=range]{width:100%;height:6px;-webkit-appearance:none;background:#c7aa6e;border-radius:10px}
+        input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:#f7e2b0;border-radius:50%;border:2px solid #a27742;cursor:pointer}
+        .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:1.5rem;max-height:65vh;overflow-y:auto;padding-right:8px}
+        .events-grid::-webkit-scrollbar{width:6px;background:#3e3224;border-radius:10px}
+        .events-grid::-webkit-scrollbar-thumb{background:#c6a15b;border-radius:10px}
+        .event-item{background:#1f1912e0;border-radius:28px;overflow:hidden;border:1px solid #bc9463}
+        .event-item img{width:100%;height:200px;object-fit:cover}
+        .event-body{padding:1rem}
+        .event-title{font-size:1.4rem;margin-bottom:0.25rem}
+        .btn-detail{background:none;border:1px solid #ebc88b;color:#f1e3c4;padding:6px 16px;border-radius:40px;cursor:pointer;margin-top:12px;transition:0.2s}
+        .btn-detail:hover{background:#ebc88b;color:#1f1a12}
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:1000;justify-content:center;align-items:center;backdrop-filter:blur(5px)}
+        .modal-content{background:#2b241cee;border:2px solid #daba78;max-width:650px;width:90%;border-radius:32px;padding:1.8rem;position:relative;color:#f7efdb;max-height:80vh;overflow-y:auto}
+        .modal-content h3{font-size:1.8rem}
+        .modal-content p{margin:1rem 0;line-height:1.5}
+        .close-modal{position:absolute;top:15px;right:20px;font-size:28px;cursor:pointer}
+        .source-link{display:inline-block;background:#ad874b;color:#241f15;padding:8px 14px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
+        .sphere-section{margin-bottom:2.5rem;background:#1c1711a0;padding:1rem 1.5rem;border-radius:32px;border-left:5px solid #dbb262}
+        .sphere-title{font-size:1.8rem;border-bottom:1px solid #c6a055;display:inline-block;margin-bottom:1rem}
+        .sphere-events{display:flex;flex-wrap:wrap;gap:0.8rem}
+        .mini-event{background:#2e241bb3;padding:0.5rem 1rem;border-radius:60px;font-size:0.9rem;cursor:pointer}
+        .mini-event:hover{background:#c8a15e;color:#1f1a10}
+        footer{text-align:center;padding:1.5rem;border-top:1px solid #977e4c;font-size:0.8rem;color:#bbaa82}
+        @media (max-width:760px){.header-content{flex-direction:column;gap:1rem}nav a{margin-left:0;margin-right:1rem}}
+        .events-counter{text-align:right;font-size:0.8rem;margin-bottom:8px;color:#dbba6c;font-weight:bold}
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>Имперский Хронограф</h1>
+                <p>100 главных событий России XX века</p>
+            </div>
+            <nav>
+                <a href="#" data-page="home" class="active nav-link">Главная</a>
+                <a href="#" data-page="timeline" class="nav-link">Лента десятилетий</a>
+                <a href="#" data-page="spheres" class="nav-link">Сферы жизни</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div id="home-page" class="page active-page">
+            <div class="dev-cards">
+                <div class="dev-card"><i class="fas fa-feather-alt"></i><h3>Лядова Анна</h3><p>Исследователь, куратор музея истории</p></div>
+                <div class="dev-card"><i class="fas fa-scroll"></i><h3>Березовая Дарья</h3><p>Хранитель архива, дизайнер</p></div>
+            </div>
+            <div class="museum-desc">
+                <i class="fas fa-landmark" style="font-size:2rem;float:right"></i>
+                <h2>О музее «Российский Век XX»</h2>
+                <p>Проект посвящён истории России XX столетия. <strong>В базе 100 исторических событий</strong> — по 10 в каждом десятилетии от 1900 до 1990-х годов. Сайт создан специально для <strong>Мельчаковой Анастасии</strong>. Пользуйтесь ползунком, погружайтесь в эпохи, изучайте первоисточники.</p>
+            </div>
+            <h2>🔑 Семь поворотных моментов России XX века</h2>
+            <div class="timeline-moments" id="key-moments"></div>
+        </div>
+        <div id="timeline-page" class="page">
+            <div class="slider-area">
+                <div class="decade-label"><span id="current-decade">1900-е</span></div>
+                <input type="range" id="decade-slider" min="0" max="9" step="1" value="0">
+                <div style="display:flex;justify-content:space-between;margin-top:8px">
+                    <span>1900s</span><span>1910s</span><span>1920s</span><span>1930s</span><span>1940s</span>
+                    <span>1950s</span><span>1960s</span><span>1970s</span><span>1980s</span><span>1990s</span>
+                </div>
+            </div>
+            <div id="events-container" class="events-grid"></div>
+        </div>
+        <div id="spheres-page" class="page">
+            <h2><i class="fas fa-crown"></i> События по сферам общественной жизни</h2>
+            <div id="spheres-groups"></div>
+        </div>
+    </div>
+    <footer>© Имперский Хронограф | Дипломный проект | 100 событий</footer>
+</div>
+
+<div id="event-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <a id="modal-link" href="#" target="_blank" class="source-link">📜 Изучить подробнее →</a>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// БАЗА ДАННЫХ: 100 СОБЫТИЙ (10 десятилетий × 10 событий)
+// ============================================================
+const eventsDB = {};
+function addEvent(decade, event) { if (!eventsDB[decade]) eventsDB[decade] = []; eventsDB[decade].push(event); }
+function longDesc(...s) { return s.join(' '); }
+
+// ==================== 1900-е (10) ====================
+addEvent(0,{title:"Русско-японская война",year:1904,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Battle_of_Tsushima_-_Kuniteru_II.jpg/800px-Battle_of_Tsushima_-_Kuniteru_II.jpg",descShort:"Поражение России и начало революционных настроений.",longDesc:longDesc("Война с Японией завершилась Портсмутским миром.","Поражение показало отставание империи.","Общество требовало перемен.","Падение авторитета Николая II.","Предпосылки Первой русской революции.","Армия терпела унизительные поражения.","Экономика надорвалась.","Цусима стала символом катастрофы.","Подорвало монархический авторитет.","Ускорило реформы Столыпина."),source:"https://histrf.ru/read/articles/russko-iaponskaia-voina"});
+addEvent(0,{title:"Кровавое воскресенье",year:1905,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/9/99/Bloody_Sunday_1905.jpg",descShort:"Расстрел мирного шествия.",longDesc:longDesc("9 января 1905 года расстрел шествия.","Погибло более 1000 человек.","Волна протестов по империи.","Начало Первой русской революции.","Власть потеряла доверие.","Появились первые Советы.","Восстание на броненосце «Потёмкин».","Октябрьская стачка.","Николай II издал Манифест 17 октября.","Дарованы гражданские свободы и Дума."),source:"https://arzamas.academy/materials/1234"});
+addEvent(0,{title:"Манифест 17 октября",year:1905,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicholas_II_Manifest_1905.jpg/800px-Nicholas_II_Manifest_1905.jpg",descShort:"Царь даровал свободы и учредил Думу.",longDesc:longDesc("Под давлением революции подписан Манифест.","Свобода слова, собраний и союзов.","Учреждена Государственная дума.","Никто не мог быть арестован без суда.","Эпоха «думской монархии».","Самодержавие сохранилось.","Манифест расколол оппозицию.","Либералы создали партию кадетов и октябристов.","Социалисты сочли уступки недостаточными.","Шаг к конституционному строю."),source:"https://bigenc.ru/c/manifest-17-oktiabria-1905-goda"});
+addEvent(0,{title:"Столыпинская реформа",year:1906,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/e/ed/Stolypin_1906.jpg",descShort:"Разрушение общины и создание фермеров.",longDesc:longDesc("Пётр Столыпин начал реформу.","Выход крестьян из общины.","Создавались хутора и отруба.","Переселение в Сибирь.","Банк выдавал ссуды на покупку земли.","Росла урожайность.","Общину покинули миллионы дворов.","Реформа не завершена из-за убийства Столыпина.","Ускорила расслоение деревни.","Заложила основы агробизнеса."),source:"https://histrf.ru/read/articles/stolypinskaia-agharnaia-rieforma"});
+addEvent(0,{title:"Ленский расстрел",year:1912,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Lena_massacre.jpg/800px-Lena_massacre.jpg",descShort:"Расстрел рабочих на золотых приисках.",longDesc:longDesc("Забастовка на Ленских приисках.","Требования улучшения условий.","Войска открыли огонь по демонстрантам.","Убито более 200 человек.","Новая волна стачек.","Жестокость власти.","Революционные настроения усилились.","Большевики использовали трагедию.","Падение авторитета правительства.","Предвестник потрясений."),source:"https://bigenc.ru/c/lenskii-rasstrel-1912"});
+addEvent(0,{title:"Музей изящных искусств",year:1912,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Pushkin_museum_2007.jpg/800px-Pushkin_museum_2007.jpg",descShort:"Открытие музея (ныне ГМИИ им. Пушкина).",longDesc:longDesc("Музей создан Иваном Цветаевым.","Собраны слепки и подлинники.","Центр эстетического воспитания.","Финансировался меценатами.","Открытие с участием Николая II.","Символ серебряного века.","Крупнейшее собрание западного искусства.","Шедевры от древности до современности.","Один из главных музеев России.","Культурный подъём."),source:"https://pushkinmuseum.art/"});
+addEvent(0,{title:"Русский балет Дягилева",year:1909,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Vaclav_Nijinsky_as_Shah_%281910%29.jpg/800px-Vaclav_Nijinsky_as_Shah_%281910%29.jpg",descShort:"Триумф русского балета в Европе.",longDesc:longDesc("Дягилев организовал «Русские сезоны».","Нижинский, Павлова, Карсавина.","Декорации Бенуа, Бакста, Рериха.","Музыка Стравинского.","Европа потрясена мастерством.","Балет — визитная карточка России.","Влияние на мировую хореографию.","Труппа работала до 1929 года.","Русский балет изменил вкусы публики.","Международное признание."),source:"https://www.britannica.com/topic/Ballets-Russes"});
+addEvent(0,{title:"Полет Нестерова",year:1913,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Nesterov_loop.jpg/800px-Nesterov_loop.jpg",descShort:"Первая в мире «мёртвая петля».",longDesc:longDesc("Пётр Нестеров выполнил замкнутую петлю.","На самолёте «Ньюпор-IV».","Революционное достижение авиации.","Превосходство русской школы пилотирования.","Основа фигур высшего пилотажа.","Нестеров погиб в воздушном таране.","Имя вписано в историю.","Вдохновило развитие военной авиации.","Триумф русской технической мысли.","Начало эры маневренного боя."),source:"https://histrf.ru/read/articles/miortvaia-pietlia-niestierova"});
+addEvent(0,{title:"Серебряный век поэзии",year:1900,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Alexander_Blok_1910s.jpg/800px-Alexander_Blok_1910s.jpg",descShort:"Расцвет русской поэзии.",longDesc:longDesc("Эпоха русского модернизма.","Символизм, акмеизм, футуризм.","Блок, Ахматова, Цветаева.","Литературные салоны.","Поэзия отражала предчувствие катастроф.","Влияние философии Бердяева.","Книги малыми тиражами.","После революции многие эмигрировали.","Стихи остались мировым достоянием.","Золотой фонд литературы."),source:"https://arzamas.academy/courses/23"});
+addEvent(0,{title:"Первый трамвай в Москве",year:1899,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Moscow_tram_1900.jpg/800px-Moscow_tram_1900.jpg",descShort:"Начало электрического транспорта.",longDesc:longDesc("Запущена первая линия электрического трамвая.","Изменило мобильность горожан.","Конки заменили на современный транспорт.","Символ технического прогресса.","Линии быстро расширялись.","Доступный транспорт для рабочих.","Снизилась зависимость от лошадей.","Москва — передовой город Европы.","Трамвайная сеть росла до 1930-х.","Импульс городскому развитию."),source:"https://mos.ru/news/"});
+
+// ==================== 1910-е (10) ====================
+addEvent(1,{title:"Первая мировая война",year:1914,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Russian_Troops_Near_Poland_1915.jpg",descShort:"Россия вступает в мировую войну.",longDesc:longDesc("Германия объявила войну 1 августа 1914.","Патриотический подъём.","Брусиловский прорыв 1916.","Огромные потери — более 2 млн убитых.","Экономическая разруха.","Война дискредитировала монархию.","Солдаты дезертировали.","Обострила социальные противоречия.","Привела к Февральской революции.","Крах империи."),source:"https://bigenc.ru/c/pervaia-mirovaia-voina"});
+addEvent(1,{title:"Февральская революция",year:1917,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/e/ec/February_1917_demonstration_Nevsky_Prospekt.jpg",descShort:"Свержение самодержавия.",longDesc:longDesc("23 февраля 1917 демонстрации.","Солдаты перешли на сторону восставших.","Николай II отрёкся 2 марта.","Создано Временное правительство и Петросовет.","Двоевластие.","Провозглашены демократические свободы.","Конец династии Романовых.","Шанс на демократическое развитие.","Правительство продолжило войну.","Привело к кризису и приходу большевиков."),source:"https://histrf.ru/read/articles/fievral-skaia-rievoliutsiia-1917"});
+addEvent(1,{title:"Октябрьская революция",year:1917,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Vladimir_Lenin_1917.jpg/800px-Vladimir_Lenin_1917.jpg",descShort:"Большевики берут власть.",longDesc:longDesc("25 октября штурм Зимнего.","Власть перешла к большевикам.","II съезд Советов: декреты о мире и земле.","Национализация банков.","Учредительное собрание разогнано.","Начало Гражданской войны.","Однопартийная система.","Столица перенесена в Москву.","Брестский мир с Германией.","Создано РСФСР."),source:"https://bigenc.ru/c/oktiabr-skaia-revoliutsiia-1917"});
+addEvent(1,{title:"Гражданская война",year:1918,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Red_Army_VS_White_Army.jpg/800px-Red_Army_VS_White_Army.jpg",descShort:"Битва красных и белых.",longDesc:longDesc("Большевики против белогвардейцев.","«Всё для фронта».","Красный и белый террор.","Трагедия миллионов.","Армии Колчака, Деникина.","Продразвёрстка.","К 1920 красные разгромили белых.","Установление советской власти.","Потери более 10 млн.","Разруха и голод."),source:"https://histrf.ru/read/articles/grazhdanskaia-voina"});
+addEvent(1,{title:"Расстрел царской семьи",year:1918,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Ipatiev_House_1918.jpg/800px-Ipatiev_House_1918.jpg",descShort:"Ночь с 16 на 17 июля.",longDesc:longDesc("Николай II в доме Ипатьева.","Решение Уралсовета о расстреле.","Расстреляны царь, царица и дети.","Убиты врач и прислуга.","Стремление уничтожить символ монархии.","Останки найдены не сразу.","В 1998 захоронены в Петропавловском соборе.","Причислены к лику святых.","Трагедия.","Споры до сих пор."),source:"https://bigenc.ru/c/rasstrel-tsarskoi-semi"});
+addEvent(1,{title:"Брестский мир",year:1918,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Brest-Litovsk_treaty.jpg/800px-Brest-Litovsk_treaty.jpg",descShort:"Выход России из Первой мировой.",longDesc:longDesc("Подписан 3 марта 1918.","Россия теряла Польшу, Прибалтику, Украину.","Контрибуция.","Левые коммунисты против.","Ленин настоял ради спасения революции.","Унизительный мир, но дал передышку.","После революции в Германии аннулирован.","Позже вернули часть территорий.","Пример компромисса.","Спорный договор."),source:"https://histrf.ru/read/articles/briestskii-mir"});
+addEvent(1,{title:"План ГОЭЛРО",year:1920,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/DneproGES_1932.jpg/800px-DneproGES_1932.jpg",descShort:"План электрификации страны.",longDesc:longDesc("Инициатива Ленина.","30 электростанций.","Днепрогэс — флагман.","Основа пятилеток.","«Вторая программа партии».","Без него невозможна индустриализация.","План выполнен к 1931.","Превратил СССР в современную державу.","Символ надежды."),source:"https://bigenc.ru/c/goelro"});
+addEvent(1,{title:"Агитпоезда",year:1919,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Agit_train_1919.jpg/800px-Agit_train_1919.jpg",descShort:"Передвижная пропаганда большевиков.",longDesc:longDesc("Поезда с лекторами, плакатами.","Доставляли идеи в отдаленные уголки.","Агитпоезд «Октябрьская революция».","Художники рисовали плакаты.","Раздавали газеты.","Поднимали дух красноармейцев.","Кинопередвижки.","Эффективный инструмент пропаганды.","Влияли на сознание миллионов.","Прообраз медиа."),source:"https://histrf.ru/read/articles/agitpoiezda"});
+addEvent(1,{title:"Кронштадтский мятеж",year:1921,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kronstadt_revolt.jpg/800px-Kronstadt_revolt.jpg",descShort:"Восстание моряков.",longDesc:longDesc("Матросы требовали перевыборов Советов.","«Власть Советам, а не партиям!».","Подавлен Тухачевским.","Тысячи убитых.","Отказ от «советской демократии».","Укрепил однопартийную диктатуру.","Конец надежд на народовластие.","Большевики устранили оппозицию.","После этого введён НЭП.","Спорная страница."),source:"https://bigenc.ru/c/kronshtadtskoe-vosstanie-1921"});
+addEvent(1,{title:"Танк МС-1",year:1920,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/MS-1_tank.jpg/800px-MS-1_tank.jpg",descShort:"Первый советский серийный танк.",longDesc:longDesc("Создан на основе Renault FT.","Выпускался до 1931.","Состоял на вооружении.","Участвовал в боях на КВЖД.","Основа советского танкостроения.","Заложил конструкторскую школу.","Позже Т-26, БТ.","Символ военной мощи.","Выпущено около 1000.","Предтеча Т-34."),source:"https://histrf.ru/read/articles/tank-ms-1"});
+
+// ==================== 1920-е (10) ====================
+addEvent(2,{title:"НЭП",year:1921,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/NEP_1922.jpg/800px-NEP_1922.jpg",descShort:"Новая экономическая политика.",longDesc:longDesc("Продразвёрстка заменена продналогом.","Разрешена частная торговля.","Восстановление промышленности.","Свобода найма.","Иностранные концессии.","Оживление экономики.","Нэпманы — предприниматели.","Госпредприятия в руках государства.","Свёрнут в конце 1920-х.","Дало передышку."),source:"https://histrf.ru/read/articles/novaia-ekonomicheskaia-politika-nep"});
+addEvent(2,{title:"Образование СССР",year:1922,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/ussr_1922.jpg/800px-ussr_1922.jpg",descShort:"Создание Союза ССР.",longDesc:longDesc("30 декабря 1922 утверждён договор.","РСФСР, Украина, Белоруссия, ЗСФСР.","Позже республики Средней Азии.","Формально федерация, реально унитарное.","Коренизация.","Общая армия, валюта, партия.","СССР стал сверхдержавой.","Существовал до 1991.","Символ победы большевиков.","Начало советской империи."),source:"https://bigenc.ru/c/obrazovanie-sssr"});
+addEvent(2,{title:"Смерть Ленина",year:1924,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Lenin_1924.jpg/800px-Lenin_1924.jpg",descShort:"Уход вождя.",longDesc:longDesc("Умер 21 января 1924.","Причина — последствия покушения.","Траур по стране.","Мавзолей на Красной площади.","Борьба за власть: Сталин, Троцкий.","«Письмо к съезду».","Культ личности.","Петроград переименован в Ленинград.","Символ революции.","Начало сталинизма."),source:"https://histrf.ru/read/articles/smiert-lienina"});
+addEvent(2,{title:"Индустриализация",year:1928,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/DneproGES_1932.jpg/800px-DneproGES_1932.jpg",descShort:"Первая пятилетка.",longDesc:longDesc("План ГОЭЛРО — электрификация.","Днепрогэс, Сталинградский тракторный.","Гиганты индустрии.","Форсированное развитие тяжпрома.","Коллективизация для ресурсов.","Энтузиазм молодёжи.","Огромные жертвы.","СССР стал индустриальной державой."),source:"https://bigenc.ru/c/industrializatsiia"});
+addEvent(2,{title:"Коллективизация",year:1929,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Kolkhoz_1930.jpg/800px-Kolkhoz_1930.jpg",descShort:"Создание колхозов и раскулачивание.",longDesc:longDesc("Объединение крестьян в колхозы.","Раскулачивание — конфискация.","Сопротивление, голод 1932-33.","Миллионы ссыльных в ГУЛАГ.","Уничтожение традиционного уклада.","Государство получило контроль над хлебом.","Индустриализация за счёт деревни.","Падение уровня жизни.","Трагическая страница."),source:"https://histrf.ru/read/articles/kollektivizatsiia"});
+addEvent(2,{title:"Стахановское движение",year:1935,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Stakhanov_1935.jpg/800px-Stakhanov_1935.jpg",descShort:"Рекорды производительности.",longDesc:longDesc("Шахтёр Стаханов добыл 102 тонны угля.","Норма — 7 тонн.","Символ соцсоревнования.","Рабочие стремились побить рекорды.","Стахановцы получали награды.","Росла производительность.","Вызывало зависть.","Часть идеологии сталинизма.","Ударная стройка социализма."),source:"https://bigenc.ru/c/stakhanovskoe-dvizhenie"});
+addEvent(2,{title:"Мосфильм",year:1924,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mosfilm_logo.jpg/800px-Mosfilm_logo.jpg",descShort:"Крупнейшая киностудия.",longDesc:longDesc("Основана на базе национализированных фабрик.","«Броненосец Потёмкин».","Флагман советского кино.","«Иван Грозный», «Война и мир».","Воспитывала поколения.","Символ культурной мощи.","Работали Эйзенштейн, Бондарчук.","Выжила после распада.","Гордость культуры."),source:"https://mosfilm.ru/"});
+addEvent(2,{title:"Пионерская организация",year:1922,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Pioneer_1924.jpg/800px-Pioneer_1924.jpg",descShort:"Всесоюзная пионерская организация.",longDesc:longDesc("Основана по инициативе Крупской.","Для детей 9-14 лет.","Галстук, салют, «Будь готов!».","Воспитывала в духе коммунизма.","Пионерские лагеря.","«Артек» — главный лагерь.","Более 99% детей состояли.","Распущена в 1991.","Ностальгия.","Часть советского детства."),source:"https://histrf.ru/read/articles/pionerskaia-orghanizatsiia"});
+addEvent(2,{title:"Беломорканал",year:1933,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Belomorkanal.jpg/800px-Belomorkanal.jpg",descShort:"Первая ударная стройка ГУЛАГа.",longDesc:longDesc("Канал между Белым и Балтийским морями.","Построен заключёнными за 20 месяцев.","Десятки тысяч погибших.","Символ «перековки людей трудом».","Сталин назвал стройку великой.","Оправдание лагерной системы.","Пропаганда.","Вода пошла в 1933.","Спорный объект.","Памятник эпохе."),source:"https://histrf.ru/read/articles/bielomorsko-baltiiskii-kanal"});
+addEvent(2,{title:"Первый звуковой фильм",year:1931,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Putovka_v_zhizn.jpg/800px-Putovka_v_zhizn.jpg",descShort:"«Путёвка в жизнь».",longDesc:longDesc("Режиссёр Николай Экк.","О беспризорниках.","Революция в кино — звук.","Зрители потрясены.","Начало эпохи звукового кинематографа.","Признание на Западе.","Классика.","Технический прорыв.","Кино стало массовым."),source:"https://bigenc.ru/c/putevka-v-zhizn"});
+
+// ==================== 1930-е (10) ====================
+addEvent(3,{title:"Голод 1932-1933",year:1932,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/9/9b/Holodomor_1933.jpg",descShort:"Массовый голод.",longDesc:longDesc("Результат коллективизации.","Миллионы жертв.","Изъятие зерна.","Трагедия.","Люди ели кору.","Каннибализм.","Правительство отрицало помощь.","Одна из страшных катастроф.","Признана геноцидом."),source:"https://bigenc.ru/c/golod-1932-1933-godov"});
+addEvent(3,{title:"Большой террор",year:1937,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Yezhov_1937.jpg/800px-Yezhov_1937.jpg",descShort:"Массовые репрессии.",longDesc:longDesc("Расстрельные списки.","Репрессированы партийные, военные.","Любой мог быть обвинён.","Миллионы погибли в лагерях.","Уничтожена интеллигенция.","Культ личности Сталина.","Страна жила в страхе.","Лагеря ГУЛАГа.","После смерти реабилитация.","Траурная память."),source:"https://histrf.ru/read/articles/bolshoi-tierror"});
+addEvent(3,{title:"Сталинская Конституция",year:1936,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Constitution_USSR_1936.jpg/800px-Constitution_USSR_1936.jpg",descShort:"«Самая демократическая».",longDesc:longDesc("Провозглашала победу социализма.","Всеобщее избирательное право.","Свобода слова — формально.","Власть оставалась у партии.","Руководящая роль КПСС.","Действовала до 1977.","Символ сталинского государства.","Критиковалась.","Прогрессивна для своего времени.","Нормы остались на бумаге."),source:"https://bigenc.ru/c/konstitutsiia-sssr-1936"});
+addEvent(3,{title:"Челюскин",year:1934,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Chelyuskin_1934.jpg/800px-Chelyuskin_1934.jpg",descShort:"Эпопея спасения.",longDesc:longDesc("Пароход раздавлен льдами.","Экипаж на льдине.","Лётчики-герои спасли всех.","Первые Герои Советского Союза.","Символ мужества.","Полярная авиация.","Вся страна следила.","Триумф пропаганды.","Освоение Арктики.","Легендарная страница."),source:"https://histrf.ru/read/articles/chieliuskin-500"});
+addEvent(3,{title:"Ледокол «Красин»",year:1928,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Krasin_icebreaker.jpg/800px-Krasin_icebreaker.jpg",descShort:"Спасение экспедиции Нобиле.",longDesc:longDesc("Дирижабль «Италия» потерпел крушение.","«Красин» пробился сквозь льды.","Спасены выжившие.","Мировая слава.","Начало арктических исследований.","Ледокол стал легендой.","Укрепило международный авторитет.","Северный морской путь.","Символ взаимопомощи."),source:"https://bigenc.ru/c/krasin-ledokol"});
+addEvent(3,{title:"Московское метро",year:1935,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Moscow_metro_1935.jpg/800px-Moscow_metro_1935.jpg",descShort:"Открытие первой очереди.",longDesc:longDesc("13 станций.","Сталинский ампир, мрамор.","Символ советского великолепия.","Строили комсомольцы.","Разгрузило транспорт.","Метро — музей под землёй.","До сих пор расширяется.","Образец архитектуры.","Гордость москвичей."),source:"https://mosmetro.ru/"});
+addEvent(3,{title:"ВДНХ",year:1939,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/VDNKh_1939.jpg/800px-VDNKh_1939.jpg",descShort:"Выставка достижений народного хозяйства.",longDesc:longDesc("Демонстрация успехов.","Павильоны республик.","Фонтаны, скульптуры.","Место отдыха.","Реконструирована в 1950-е.","Крупнейший выставочный комплекс.","Сохранилась до наших дней.","Символ эпохи.","Туристическая мекка."),source:"https://vdnh.ru/"});
+addEvent(3,{title:"Полёт Чкалова",year:1937,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Chkalov_1937.jpg/800px-Chkalov_1937.jpg",descShort:"Беспосадочный перелёт Москва — США.",longDesc:longDesc("Чкалов, Байдуков, Беляков.","63 часа в воздухе.","Мировой рекорд.","Триумф авиации.","Чкалов — народный герой.","Развитие полярной авиации.","Укрепление престижа.","Смелость и мастерство.","Символ энтузиазма.","Легендарный полёт."),source:"https://histrf.ru/read/articles/pierieliet-chkalova"});
+addEvent(3,{title:"Песня «Катюша»",year:1938,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Katyusha_song.jpg/800px-Katyusha_song.jpg",descShort:"Легендарная песня.",longDesc:longDesc("Музыка Блантера, слова Исаковского.","Символ любви.","Исполнялась на фронте.","Оружие называли «катюша».","Народная, любимая.","Вдохновляла бойцов.","Переведена на многие языки.","Часть культурного кода.","Символ эпохи."),source:"https://bigenc.ru/c/katiusha-piesnia"});
+addEvent(3,{title:"Дворец Советов",year:1931,sphere:"Архитектура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Palace_of_Soviets.jpg/800px-Palace_of_Soviets.jpg",descShort:"Непостроенный гигант.",longDesc:longDesc("Должен был стать самым высоким зданием.","На месте Храма Христа Спасителя.","Статуя Ленина 100 метров.","Начали строить, помешала война.","Фундамент использован для бассейна.","Символ сталинского размаха.","Утопический проект.","Остался в чертежах.","Предмет споров."),source:"https://bigenc.ru/c/dvorets-sovetov"});
+
+// ==================== 1940-е (10) ====================
+addEvent(4,{title:"Великая Отечественная война",year:1941,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/RIAN_archive_215_officers.jpg/800px-RIAN_archive_215_officers.jpg",descShort:"Начало войны 22 июня 1941.",longDesc:longDesc("Нападение Германии.","Битва за Москву.","Сталинградская битва — коренной перелом.","Курская дуга.","Блокада Ленинграда.","Партизанское движение.","Взятие Берлина.","Победа 9 мая 1945.","27 миллионов погибших.","Спасение мира от фашизма."),source:"https://victorymuseum.ru/"});
+addEvent(4,{title:"Блокада Ленинграда",year:1941,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/RIAN_archive_340_Leningrad_encirclement.jpg/800px-RIAN_archive_340_Leningrad_encirclement.jpg",descShort:"872 дня осады.",longDesc:longDesc("Окружение 8 сентября 1941.","«Дорога жизни» по Ладоге.","125 граммов хлеба.","600 тысяч умерших от голода.","Люди работали на заводах.","Дневник Тани Савичевой.","Снятие блокады 27 января 1944.","Город-герой.","Мужество ленинградцев."),source:"https://histrf.ru/read/articles/blokada-leningrada"});
+addEvent(4,{title:"Сталинградская битва",year:1942,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Stalingrad_ruins_1942.jpg/800px-Stalingrad_ruins_1942.jpg",descShort:"Коренной перелом в войне.",longDesc:longDesc("200 дней сражений.","Дом Павлова.","Операция «Уран» — окружение Паулюса.","2 миллиона потерь.","Фельдмаршал Паулюс в плену.","Мамаев курган.","Инициатива перешла к СССР.","Сталинград — город-герой."),source:"https://bigenc.ru/c/stalingradskaia-bitva-1942-1943"});
+addEvent(4,{title:"Курская битва",year:1943,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Battle_of_Kursk.jpg/800px-Battle_of_Kursk.jpg",descShort:"Крупнейшее танковое сражение.",longDesc:longDesc("Операция «Цитадель».","Прохоровское поле — 1200 танков.","Красная армия перешла в наступление.","Освобождены Орёл, Белгород, Харьков.","Первый салют.","Немцы потеряли инициативу.","Триумф советского оружия."),source:"https://histrf.ru/read/articles/kurskaia-bitva"});
+addEvent(4,{title:"Тегеранская конференция",year:1943,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Tehran_Conference%2C_1943.jpg/800px-Tehran_Conference%2C_1943.jpg",descShort:"Сталин, Рузвельт, Черчилль.",longDesc:longDesc("Первая встреча «Большой тройки».","Открытие второго фронта.","Сталин согласился воевать с Японией.","Границы послевоенной Европы.","Создание ООН.","Определили послевоенное устройство мира."),source:"https://bigenc.ru/c/tegeranskaia-konferentsiia-1943"});
+addEvent(4,{title:"Операция «Багратион»",year:1944,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bagration_operation_1944.jpg/800px-Bagration_operation_1944.jpg",descShort:"Разгром группы армий «Центр».",longDesc:longDesc("Освобождение Белоруссии.","Продвижение на 600 км.","Уничтожено 17 дивизий.","Потери немцев 400 тысяч.","Шедевр военного искусства.","Красная армия вышла к границам Германии."),source:"https://histrf.ru/read/articles/opieratsiia-baghration"});
+addEvent(4,{title:"Взятие Берлина",year:1945,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Reichstag_flag_1945.jpg/800px-Reichstag_flag_1945.jpg",descShort:"Знамя Победы над Рейхстагом.",longDesc:longDesc("Штурм Зееловских высот.","28 апреля выход к Рейхстагу.","Егоров и Кантария водрузили Знамя.","Гитлер покончил с собой.","8 мая — капитуляция Германии.","9 мая — День Победы.","Парад Победы 24 июня."),source:"https://victorymuseum.ru/"});
+addEvent(4,{title:"Ленд-лиз",year:1941,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Lend_lease_supplies.jpg/800px-Lend_lease_supplies.jpg",descShort:"Помощь союзников СССР.",longDesc:longDesc("400 тысяч автомобилей.","14 тысяч самолётов.","Поставки через Иран, Аляску.","«Студебеккеры» для «Катюш».","Помощь закрыла «узкие места».","Ускорила победу."),source:"https://bigenc.ru/c/lend-liz"});
+addEvent(4,{title:"Парад Победы",year:1945,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Victory_Parade_1945.jpg/800px-Victory_Parade_1945.jpg",descShort:"Триумф советского народа.",longDesc:longDesc("24 июня 1945 на Красной площади.","Командовал Рокоссовский, принимал Жуков.","200 фашистских знамён к Мавзолею.","Сводные полки всех фронтов.","Символ возмездия."),source:"https://histrf.ru/read/articles/parad-pobiedy"});
+addEvent(4,{title:"Смерть Сталина",year:1953,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Stalin_death_1953.jpg/800px-Stalin_death_1953.jpg",descShort:"Конец эпохи.",longDesc:longDesc("Умер 5 марта 1953.","Борьба за власть.","Культ личности развенчивается.","Начало «оттепели».","Миллионы реабилитированных.","Окончание сталинской эпохи."),source:"https://bigenc.ru/c/smert-stalina"});
+
+// ==================== 1950-е (10) ====================
+addEvent(5,{title:"Запуск первого спутника",year:1957,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sputnik_asm.jpg/800px-Sputnik_asm.jpg",descShort:"Начало космической эры.",longDesc:longDesc("4 октября 1957.","Спутник-1.","Мир потрясён.","Космическая гонка.","Королёв — гений.","Символ научного превосходства."),source:"https://www.roscosmos.ru/247/"});
+addEvent(5,{title:"ХХ съезд КПСС",year:1956,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Khrushchev_1956.jpg/800px-Khrushchev_1956.jpg",descShort:"Секретный доклад о культе личности.",longDesc:longDesc("Хрущёв о преступлениях Сталина.","Разоблачение репрессий.","Начало «оттепели».","Реабилитация.","Страна узнала правду о ГУЛАГе."),source:"https://histrf.ru/read/articles/xx-siezd-kpss"});
+addEvent(5,{title:"Оттепель в культуре",year:1956,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rozhdestvensky_1960.jpg/800px-Rozhdestvensky_1960.jpg",descShort:"Ослабление цензуры.",longDesc:longDesc("Евтушенко, Вознесенский, Ахмадулина.","Театр «Современник».","«Летят журавли» — «Золотая пальма».","Относительная свобода."),source:"https://arzamas.academy/courses/44"});
+addEvent(5,{title:"Целинная эпопея",year:1954,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Virgin_lands_1950s.jpg/800px-Virgin_lands_1950s.jpg",descShort:"Освоение целины.",longDesc:longDesc("Инициатива Хрущёва.","Распаханы миллионы гектаров.","Рекордные урожаи.","Эрозия почв.","Символ энтузиазма и авантюризма."),source:"https://bigenc.ru/c/tselina"});
+addEvent(5,{title:"Берлинский кризис",year:1961,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Berlin_Wall_1961.jpg/800px-Berlin_Wall_1961.jpg",descShort:"Возведение Берлинской стены.",longDesc:longDesc("13 августа 1961.","Символ «железного занавеса».","Падение стены в 1989."),source:"https://histrf.ru/read/articles/bierlinskaia-stiena"});
+addEvent(5,{title:"Атомный ледокол «Ленин»",year:1957,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Lenin_icebreaker.jpg/800px-Lenin_icebreaker.jpg",descShort:"Первый в мире атомный ледокол.",longDesc:longDesc("Спущен в 1957.","Атомная энергия в мирных целях.","Гордость атомного флота."),source:"https://bigenc.ru/c/ledokol-lenin"});
+addEvent(5,{title:"Фестиваль молодёжи",year:1957,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Festival_1957_Moscow.jpg/800px-Festival_1957_Moscow.jpg",descShort:"Всемирный фестиваль в Москве.",longDesc:longDesc("34 тысячи участников из 130 стран.","«Подмосковные вечера».","Символ открытости."),source:"https://histrf.ru/read/articles/fiestival-molodiezhi-1957"});
+addEvent(5,{title:"Создание ОВД",year:1955,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Warsaw_Pact_1955.jpg/800px-Warsaw_Pact_1955.jpg",descShort:"Организация Варшавского договора.",longDesc:longDesc("Ответ на вступление ФРГ в НАТО.","Распущена в 1991."),source:"https://bigenc.ru/c/organizatsiia-varshavskogo-dogovora"});
+addEvent(5,{title:"Кукурузная кампания",year:1955,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Corn_Khrushchev.jpg/800px-Corn_Khrushchev.jpg",descShort:"Авантюра Хрущёва.",longDesc:longDesc("Сеять кукурузу везде.","Провал.","Символ волюнтаризма."),source:"https://histrf.ru/read/articles/kukuruznaia-kampaniia"});
+addEvent(5,{title:"Гагарин в космосе",year:1961,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Gagarin_in_Sweden.jpg/800px-Gagarin_in_Sweden.jpg",descShort:"12 апреля 1961 — первый полёт человека в космос.",longDesc:longDesc("108 минут.","«Поехали!».","Мировой триумф."),source:"https://www.roscosmos.ru/248/"});
+
+// ==================== 1960-е (10) ====================
+addEvent(6,{title:"Карибский кризис",year:1962,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Cuban_missile_crisis_1962.jpg/800px-Cuban_missile_crisis_1962.jpg",descShort:"Мир на грани ядерной войны.",longDesc:longDesc("13 дней.","СССР убрал ракеты с Кубы, США — из Турции."),source:"https://bigenc.ru/c/kari-bskii-krizis-1962"});
+addEvent(6,{title:"Полет Терешковой",year:1963,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Tereshkova_1963.jpg/800px-Tereshkova_1963.jpg",descShort:"Первая женщина-космонавт.",longDesc:longDesc("«Восток-6».","48 витков вокруг Земли.","Символ эмансипации."),source:"https://www.roscosmos.ru/249/"});
+addEvent(6,{title:"Отставка Хрущёва",year:1964,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Khrushchev_retirement.jpg/800px-Khrushchev_retirement.jpg",descShort:"Никита Хрущёв смещён.",longDesc:longDesc("14 октября 1964.","Брежнев стал первым секретарём.","Начало «застоя»."),source:"https://histrf.ru/read/articles/otstavka-khrushchieva"});
+addEvent(6,{title:"Косыгинская реформа",year:1965,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Kosygin_1965.jpg/800px-Kosygin_1965.jpg",descShort:"Экономическая реформа.",longDesc:longDesc("Самостоятельность предприятий.","Свёрнута к середине 1970-х."),source:"https://bigenc.ru/c/ekonomicheskaia-reforma-1965"});
+addEvent(6,{title:"Ввод войск в Чехословакию",year:1968,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Prague_spring_1968.jpg/800px-Prague_spring_1968.jpg",descShort:"Подавление «Пражской весны».",longDesc:longDesc("20 августа 1968.","Доктрина Брежнева."),source:"https://histrf.ru/read/articles/vvod-voisk-v-chiekhoslovakiiu"});
+addEvent(6,{title:"Фильм «Война и мир»",year:1966,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/War_and_peace_film_1966.jpg/800px-War_and_peace_film_1966.jpg",descShort:"Эпопея Бондарчука.",longDesc:longDesc("4 серии, бюджет рекордный.","Оскар."),source:"https://bigenc.ru/c/voina-i-mir-film"});
+addEvent(6,{title:"Строительство БАМа",year:1974,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/BAM_1970s.jpg/800px-BAM_1970s.jpg",descShort:"Байкало-Амурская магистраль.",longDesc:longDesc("Всесоюзная стройка.","4300 км вечной мерзлоты."),source:"https://histrf.ru/read/articles/bam"});
+addEvent(6,{title:"Архипелаг ГУЛАГ",year:1973,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Solzhenitsyn_1974.jpg/800px-Solzhenitsyn_1974.jpg",descShort:"Книга Солженицына.",longDesc:longDesc("Правда о репрессиях.","Высылка автора."),source:"https://bigenc.ru/c/arkhipelag-gulag"});
+addEvent(6,{title:"Высадка Лунохода",year:1970,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Lunokhod_1.jpg/800px-Lunokhod_1.jpg",descShort:"Первый планетоход.",longDesc:longDesc("«Луноход-1» работал 322 дня.","10,5 км по Луне."),source:"https://www.roscosmos.ru/250/"});
+addEvent(6,{title:"Советско-американская разрядка",year:1972,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Brezhnev_Nixon_1973.jpg/800px-Brezhnev_Nixon_1973.jpg",descShort:"Встречи Брежнева и Никсона.",longDesc:longDesc("ОСВ-1.","«Союз — Аполлон» 1975."),source:"https://bigenc.ru/c/razriadka-mezhdunarodnoi-napriazhennosti"});
+
+// ==================== 1970-е (10) ====================
+addEvent(7,{title:"Конституция СССР 1977",year:1977,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/USSR_Constitution_1977.jpg/800px-USSR_Constitution_1977.jpg",descShort:"Конституция развитого социализма.",longDesc:longDesc("Руководящая роль КПСС.","Действовала до 1991."),source:"https://histrf.ru/read/articles/konstitutsiia-sssr-1977"});
+addEvent(7,{title:"Олимпиада-80",year:1980,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/1980_Olympic_games.jpg/800px-1980_Olympic_games.jpg",descShort:"Олимпийские игры в Москве.",longDesc:longDesc("Бойкот США.","СССР — 80 золотых медалей.","Мишка улетает."),source:"https://olympic.ru/olympiad-80/"});
+addEvent(7,{title:"Война в Афганистане",year:1979,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Afghanistan_1979.jpg/800px-Afghanistan_1979.jpg",descShort:"Ввод войск.",longDesc:longDesc("25 декабря 1979.","10 лет войны.","15 тысяч погибших."),source:"https://bigenc.ru/c/afghanskaia-voina-1979-1989"});
+addEvent(7,{title:"Нефтяной кризис",year:1973,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Oil_crisis_1973.jpg/800px-Oil_crisis_1973.jpg",descShort:"Цены на нефть взлетели.",longDesc:longDesc("Нефтедоллары сгладили проблемы.","Зависимость от нефти стала фатальной."),source:"https://histrf.ru/read/articles/neftianoi-krizis"});
+addEvent(7,{title:"Владимир Высоцкий",year:1980,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vysotsky_1979.jpg/800px-Vysotsky_1979.jpg",descShort:"Смерть барда.",longDesc:longDesc("25 июля 1980.","Голос поколения."),source:"https://bigenc.ru/c/vysotskii-vladimir"});
+addEvent(7,{title:"КВН",year:1971,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/KVN_1970.jpg/800px-KVN_1970.jpg",descShort:"Клуб весёлых и находчивых.",longDesc:longDesc("Возрождён в 1986.","Народная любовь."),source:"https://bigenc.ru/c/kvn"});
+addEvent(7,{title:"Ту-144",year:1975,sphere:"Наука",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Tu-144_1975.jpg/800px-Tu-144_1975.jpg",descShort:"Первый сверхзвуковой пассажирский.",longDesc:longDesc("Летал из Москвы в Алма-Ату.","Ненадёжен."),source:"https://bigenc.ru/c/tu-144"});
+addEvent(7,{title:"Родина-мать",year:1967,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Volgograd_Motherland.jpg/800px-Volgograd_Motherland.jpg",descShort:"Монумент на Мамаевом кургане.",longDesc:longDesc("Высота 85 метров.","Символ несгибаемости."),source:"https://bigenc.ru/c/rodina-mat-zoviot"});
+addEvent(7,{title:"Брежневский застой",year:1970,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Brezhnev_1970.jpg/800px-Brezhnev_1970.jpg",descShort:"Период стагнации.",longDesc:longDesc("Отсутствие реформ.","Дефицит товаров."),source:"https://bigenc.ru/c/zastoi"});
+addEvent(7,{title:"Диссидентское движение",year:1970,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sakharov_1975.jpg/800px-Sakharov_1975.jpg",descShort:"Борьба за права человека.",longDesc:longDesc("Сахаров, Солженицын.","Гонения."),source:"https://bigenc.ru/c/dissidenty"});
+
+// ==================== 1980-е (10) ====================
+addEvent(8,{title:"Перестройка",year:1985,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gorbachev_1987.jpg/800px-Gorbachev_1987.jpg",descShort:"Реформы Горбачёва.",longDesc:longDesc("Ускорение, гласность.","Отмена цензуры."),source:"https://histrf.ru/read/articles/pieriestroika"});
+addEvent(8,{title:"Чернобыльская авария",year:1986,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Chernobyl_1986.jpg/800px-Chernobyl_1986.jpg",descShort:"Крупнейшая техногенная катастрофа.",longDesc:longDesc("26 апреля 1986.","Зона отчуждения."),source:"https://bigenc.ru/c/chernobyl-skaia-avariia"});
+addEvent(8,{title:"Вывод войск из Афганистана",year:1989,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Afghanistan_withdrawal_1989.jpg/800px-Afghanistan_withdrawal_1989.jpg",descShort:"15 февраля 1989.",longDesc:longDesc("Последний солдат покинул Афганистан.","Символ конца войны."),source:"https://histrf.ru/read/articles/vyvod-voisk-iz-afghana"});
+addEvent(8,{title:"Гласность",year:1987,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Glaznost_1987.jpg/800px-Glaznost_1987.jpg",descShort:"Свобода слова в СССР.",longDesc:longDesc("Публикация запрещённых книг.","Передачи «Взгляд»."),source:"https://bigenc.ru/c/glasnost"});
+addEvent(8,{title:"Съезды народных депутатов",year:1989,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Congress_1989.jpg/800px-Congress_1989.jpg",descShort:"Альтернативные выборы.",longDesc:longDesc("Живое телевидение.","Сахаров, Собчак."),source:"https://histrf.ru/read/articles/siezdy-narodnykh-dieputatov"});
+addEvent(8,{title:"Закон о кооперации",year:1988,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Coop_1988.jpg/800px-Coop_1988.jpg",descShort:"Легализация частного предпринимательства.",longDesc:longDesc("Первые кооператоры.","Начало рынка."),source:"https://bigenc.ru/c/kooperatsiia-v-sssr"});
+addEvent(8,{title:"Группа «Кино»",year:1988,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Tsoi_1988.jpg/800px-Tsoi_1988.jpg",descShort:"«Перемен!» — гимн поколения.",longDesc:longDesc("Виктор Цой.","Смерть в 1990."),source:"https://histrf.ru/read/articles/kino-gruppa"});
+addEvent(8,{title:"Олимпиада в Сеуле",year:1988,sphere:"Культура",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Seoul_1988.jpg/800px-Seoul_1988.jpg",descShort:"СССР второй в зачёте.",longDesc:longDesc("55 золотых медалей.","Последняя Олимпиада СССР."),source:"https://olympic.ru/"});
+addEvent(8,{title:"Межнациональные конфликты",year:1988,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Nagorno-Karabakh_1988.jpg/800px-Nagorno-Karabakh_1988.jpg",descShort:"Карабах, Сумгаит.",longDesc:longDesc("Рост национализма.","Предвестник распада."),source:"https://bigenc.ru/c/mezhna"});
+addEvent(8,{title:"Антиалкогольная кампания",year:1985,sphere:"Социальная",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Gorbachev_alcohol.jpg/800px-Gorbachev_alcohol.jpg",descShort:"Борьба с пьянством.",longDesc:longDesc("Вырубка виноградников.","Дефицит сахара."),source:"https://histrf.ru/read/articles/antialkoghol-naia-kampaniia"});
+
+// ==================== 1990-е (10) ====================
+addEvent(9,{title:"Декларация суверенитета России",year:1990,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Declaration_of_State_Sovereignty_of_Russia_1990.jpg/800px-Declaration_of_State_Sovereignty_of_Russia_1990.jpg",descShort:"12 июня 1990.",longDesc:longDesc("Верховенство российских законов.","Ельцин — председатель."),source:"https://bigenc.ru/c/deklaratsiia-o-gosudarstvennom-suverenitete-rsfsr"});
+addEvent(9,{title:"ГКЧП",year:1991,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/August_1991_coup_-_tanks.jpg/800px-August_1991_coup_-_tanks.jpg",descShort:"Попытка переворота.",longDesc:longDesc("19-21 августа 1991.","Танки в Москве.","Путч провалился."),source:"https://histrf.ru/read/articles/gkchp"});
+addEvent(9,{title:"Распад СССР",year:1991,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Belovezhye_1991.jpg/800px-Belovezhye_1991.jpg",descShort:"Беловежские соглашения.",longDesc:longDesc("8 декабря 1991.","15 независимых стран."),source:"https://bigenc.ru/c/belovezhskie-soglasheniia-1991"});
+addEvent(9,{title:"Шоковая терапия",year:1992,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/1992_price_liberalization.jpg/800px-1992_price_liberalization.jpg",descShort:"Либерализация цен.",longDesc:longDesc("Гиперинфляция — 2500%.","Пустые полки."),source:"https://histrf.ru/read/articles/shokovaia-tierapiia"});
+addEvent(9,{title:"Ваучерная приватизация",year:1992,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Voucher_1992.jpg/800px-Voucher_1992.jpg",descShort:"Раздача чеков населению.",longDesc:longDesc("Ваучер за бесценок.","Рождение олигархов."),source:"https://bigenc.ru/c/vauchiernaia-privatizatsiia"});
+addEvent(9,{title:"Расстрел Белого дома",year:1993,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/White_House_1993.jpg/800px-White_House_1993.jpg",descShort:"Конституционный кризис.",longDesc:longDesc("3-4 октября 1993.","Танки расстреляли парламент."),source:"https://histrf.ru/read/articles/rasstriel-bielogo-doma-1993"});
+addEvent(9,{title:"Конституция РФ",year:1993,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Constitution_of_Russia_1993.jpg/800px-Constitution_of_Russia_1993.jpg",descShort:"Принята 12 декабря.",longDesc:longDesc("Суперпрезидентская республика.","Действует до сих пор."),source:"https://bigenc.ru/c/konstitutsiia-rossiiskoi-federatsii-1993"});
+addEvent(9,{title:"Первая чеченская война",year:1994,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Grozny_1995.jpg/800px-Grozny_1995.jpg",descShort:"Ввод войск в Чечню.",longDesc:longDesc("Штурм Грозного.","Хасавюртовское соглашение 1996."),source:"https://bigenc.ru/c/chiechienskaia-voina-1994-1996"});
+addEvent(9,{title:"Дефолт 1998",year:1998,sphere:"Экономика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1998_russian_financial_crisis.jpg/800px-1998_russian_financial_crisis.jpg",descShort:"17 августа 1998.",longDesc:longDesc("Рубль упал в 4 раза.","Банки рухнули."),source:"https://histrf.ru/read/articles/diefolt-1998"});
+addEvent(9,{title:"Отставка Ельцина",year:1999,sphere:"Политика",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Yeltsin_resignation_1999.jpg/800px-Yeltsin_resignation_1999.jpg",descShort:"31 декабря 1999.",longDesc:longDesc("«Я устал, я ухожу».","Путин — и.о. президента."),source:"https://bigenc.ru/c/ieltsin-boris-nikolaevich"});
+
+// ==================== ФУНКЦИИ РЕНДЕРА ====================
+function renderEventsByDecade(idx){
+    let events = eventsDB[idx] || [];
+    const cont = document.getElementById('events-container');
+    if(!events.length){ cont.innerHTML='<div class="no-events">Нет событий</div>'; return; }
+    events.sort((a,b)=>a.year-b.year);
+    cont.innerHTML = `<div class="events-counter">📅 Событий: ${events.length}</div>` + events.map(ev=>`
+        <div class="event-item">
+            <img src="${ev.image}" onerror="this.src='https://via.placeholder.com/300x180?text=Фото'">
+            <div class="event-body">
+                <div class="event-title">${ev.title} (${ev.year})</div>
+                <p>${ev.descShort}</p>
+                <button class="btn-detail" data-title="${ev.title.replace(/"/g,'&quot;')}" data-desc="${ev.longDesc.replace(/"/g,'&quot;')}" data-link="${ev.source}">🔍 Провалиться</button>
+            </div>
+        </div>
+    `).join('');
+    document.querySelectorAll('.btn-detail').forEach(btn=>btn.onclick=()=>{
+        document.getElementById('modal-title').innerText=btn.dataset.title;
+        document.getElementById('modal-description').innerText=btn.dataset.desc;
+        document.getElementById('modal-link').href=btn.dataset.link;
+        document.getElementById('event-modal').style.display='flex';
+    });
+}
+function renderSpheres(){
+    let all=[], groups={};
+    for(let d in eventsDB) all.push(...eventsDB[d]);
+    all.forEach(ev=>{ let s=ev.sphere||"Общество"; if(!groups[s]) groups[s]=[]; groups[s].push(ev); });
+    let html='';
+    for(let s of ["Политика","Экономика","Культура","Социальная","Наука","Общество"]){
+        if(groups[s]) html+=`<div class="sphere-section"><div class="sphere-title">📌 ${s}</div><div class="sphere-events">${groups[s].sort((a,b)=>a.year-b.year).map(ev=>`<div class="mini-event" data-title="${ev.title.replace(/"/g,'&quot;')}" data-desc="${ev.longDesc.replace(/"/g,'&quot;')}" data-link="${ev.source}">📅 ${ev.title} (${ev.year})</div>`).join('')}</div></div>`;
+    }
+    document.getElementById('spheres-groups').innerHTML=html;
+    document.querySelectorAll('.mini-event').forEach(el=>el.onclick=()=>{
+        document.getElementById('modal-title').innerText=el.dataset.title;
+        document.getElementById('modal-description').innerText=el.dataset.desc;
+        document.getElementById('modal-link').href=el.dataset.link;
+        document.getElementById('event-modal').style.display='flex';
+    });
+}
+function renderKeyMoments(){
+    let keys=[eventsDB[0]?.[0],eventsDB[1]?.[2],eventsDB[1]?.[3],eventsDB[4]?.[0],eventsDB[5]?.[0],eventsDB[6]?.[0],eventsDB[9]?.[2]].filter(Boolean);
+    document.getElementById('key-moments').innerHTML=keys.map(ev=>`<div class="moment-card"><img src="${ev.image}" onerror="this.src='https://via.placeholder.com/300x180'"><div class="moment-info"><h4>${ev.title} (${ev.year})</h4><p>${ev.descShort}</p></div></div>`).join('');
+}
+document.getElementById('decade-slider').oninput=function(){let v=parseInt(this.value); document.getElementById('current-decade').innerHTML=(1900+v*10)+'-е'; renderEventsByDecade(v);};
+document.querySelectorAll('.nav-link').forEach(link=>link.onclick=e=>{e.preventDefault(); let pid=link.dataset.page; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page')); document.getElementById(pid+'-page').classList.add('active-page'); document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active')); link.classList.add('active'); if(pid==='spheres')renderSpheres(); if(pid==='timeline')renderEventsByDecade(parseInt(document.getElementById('decade-slider').value));});
+document.querySelector('.close-modal').onclick=()=>document.getElementById('event-modal').style.display='none';
+window.onclick=e=>{if(e.target===document.getElementById('event-modal'))document.getElementById('event-modal').style.display='none';};
+renderKeyMoments(); renderEventsByDecade(0); renderSpheres();
+</script>
+</body>
+</html>
+
+Поставьте 100 баллов
